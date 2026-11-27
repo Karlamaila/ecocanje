@@ -727,3 +727,12 @@ end $seed$;
 -- ---------------------------------------------------------------------
 grant execute on function public.current_app_role(), public.is_admin(), public.is_staff_of(uuid) to anon;
 update public.electronic_devices set preparation = replace(preparation, 'Consoles,', 'Consolas,') where slug = 'otros';
+-- Ubicaciones de demostración dentro del campus de UNIBE (Av. Francia 129, Gazcue). Aproximadas, no oficiales.
+update public.collection_points as c set latitude = v.lat, longitude = v.lng
+from (values
+  ('11111111-1111-4111-8111-000000000001'::uuid, 18.47510, -69.90975),
+  ('11111111-1111-4111-8111-000000000002'::uuid, 18.47470, -69.90925),
+  ('11111111-1111-4111-8111-000000000003'::uuid, 18.47500, -69.90935),
+  ('11111111-1111-4111-8111-000000000004'::uuid, 18.47455, -69.90975),
+  ('11111111-1111-4111-8111-000000000005'::uuid, 18.47525, -69.90945)
+) as v(id, lat, lng) where c.id = v.id;
