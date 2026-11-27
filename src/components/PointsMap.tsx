@@ -16,6 +16,7 @@ const icon = (active: boolean, selected: boolean) => L.divIcon({
 function FitBounds({ points, selected }: { points: CollectionPoint[]; selected?: string | null }) {
   const map = useMap();
   useEffect(() => {
+    map.invalidateSize();
     const sel = points.find((p) => p.id === selected);
     if (sel) { map.flyTo([sel.latitude, sel.longitude], Math.max(map.getZoom(), 17), { duration: 0.6 }); return; }
     if (points.length) map.fitBounds(L.latLngBounds(points.map((p) => [p.latitude, p.longitude] as [number, number])).pad(0.35));
@@ -32,8 +33,8 @@ export default function PointsMap({ points, selected, onSelect, height = 420, in
       <MapContainer center={center} zoom={17} scrollWheelZoom={interactive} dragging={interactive} zoomControl={interactive}
         style={{ height: '100%', width: '100%' }} attributionControl>
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         {points.map((p) => (
           <Marker key={p.id} position={[p.latitude, p.longitude]} icon={icon(p.status === 'activo', p.id === selected)}
