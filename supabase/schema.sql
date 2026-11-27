@@ -720,3 +720,10 @@ insert into public.coupons (partner_id, title, description, benefit, cost_points
 ('22222222-2222-4222-8222-000000000004', '15 % en reparación de pantalla', 'Descuento en el cambio de pantalla de celulares.', '15 % de descuento', 300, (current_date + interval '180 days')::date, 'Sujeto a disponibilidad de la pieza.', 25, true);
 end if;
 end $seed$;
+
+-- ---------------------------------------------------------------------
+-- 11. Permisos para lectura pública: las políticas RLS de catálogos
+--     llaman a is_admin(), por eso anon también debe poder ejecutarlas.
+-- ---------------------------------------------------------------------
+grant execute on function public.current_app_role(), public.is_admin(), public.is_staff_of(uuid) to anon;
+update public.electronic_devices set preparation = replace(preparation, 'Consoles,', 'Consolas,') where slug = 'otros';
